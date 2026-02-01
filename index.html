@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Are You Free?</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      
+    }
+    .bg-rotate {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vh;
+  height: 100vw;
+
+  background: url("https://images.unsplash.com/photo-1604079628049-94301bb21b13")
+              center/cover no-repeat;
+
+  transform: translate(-50%, -50%) rotate(90deg);
+  z-index: -1;
+}
+
+
+    body {
+      height: 100vh;
+      background: url("https://i.pinimg.com/1200x/c7/36/f8/c736f83436d84ddc039fe42de40c8ec7.jpg")
+                  center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      background-color: ;
+    }
+
+    .container {
+  width: 500px;
+  min-height: 300px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 50px;
+  border-radius: 18px;
+
+  /* Stronger red glow */
+  box-shadow:
+    0 0 25px rgba(255, 0, 0, 0.6),
+    0 0 50px rgba(255, 0, 0, 0.4),
+    0 0 80px rgba(255, 0, 0, 0.25);
+
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow:
+      0 0 20px rgba(255, 0, 0, 0.5),
+      0 0 40px rgba(255, 0, 0, 0.35),
+      0 0 70px rgba(255, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 30px rgba(255, 0, 0, 0.8),
+      0 0 65px rgba(255, 0, 0, 0.55),
+      0 0 100px rgba(255, 0, 0, 0.35);
+  }
+  100% {
+    box-shadow:
+      0 0 20px rgba(255, 0, 0, 0.5),
+      0 0 40px rgba(255, 0, 0, 0.35),
+      0 0 70px rgba(255, 0, 0, 0.2);
+  }
+}
+
+
+    h1 {
+      margin-bottom: 40px;
+      font-size: 2.6rem;
+    }
+
+    .buttons {
+      position: relative;
+      height: 200px;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: absolute;
+    }
+
+    #yes {
+      background: #00ff88;
+      color: black;
+      left: 20%;
+      top: 60px;
+    }
+
+    #no {
+      background: #ff0033;
+      color: white;
+      left: 65%;
+      top: 60px;
+    }
+
+    .modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #120003;
+  padding: 30px;
+  border-radius: 18px;
+  text-align: center;
+  width: 380px;
+
+  box-shadow:
+    0 0 35px rgba(255, 0, 0, 0.8),
+    0 0 90px rgba(255, 0, 0, 0.5);
+}
+
+
+
+
+.modal-content img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.modal-content h2 {
+  color: #ff0033;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.modal-content button {
+  padding: 10px 25px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #ff0033;
+  color: white;
+}
+
+  </style>
+</head>
+
+<body>
+<div class="bg-rotate"></div>
+
+  <div class="container">
+    <h1>Are you free?</h1>
+
+    <div class="buttons">
+      <button id="yes">YES</button>
+      <button id="no">NO</button>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <img
+      src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+      alt="I knew it GIF"
+    />
+    <h2>I knew it 😏</h2>
+    <p>Sorry, I'm busy.</p>
+    <button id="closeModal">Close</button>
+  </div>
+</div>
+
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    let noScale = 1;
+    let yesScale = 1;
+
+    const MIN_NO_SCALE = 0.6;
+    const MAX_YES_SCALE = 1.6;
+
+    noBtn.addEventListener("mouseover", () => {
+      // Random movement
+      const x = Math.random() * 260 - 130;
+      const y = Math.random() * 120 - 60;
+
+      // Scaling limits
+      if (noScale > MIN_NO_SCALE) noScale -= 0.08;
+      if (yesScale < MAX_YES_SCALE) yesScale += 0.08;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px) scale(${noScale})`;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+   const modal = document.getElementById("modal");
+const closeModal = document.getElementById("closeModal");
+
+yesBtn.addEventListener("click", () => {
+  modal.style.display = "flex";
+});
+
+closeModal.addEventListener("click", () => {
+  modal.style.display = "none";
+});
+
+  </script>
+
+</body>
+</html>
